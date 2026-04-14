@@ -1,0 +1,23 @@
+# シナリオ 02: skills-core セットの新規適用
+#
+# skills-core の set.yml (include: .github/instructions/**) を
+# ターゲット repo が空の状態から適用するシナリオ。
+# 期待値: 1ファイル addition
+
+name: "skills-core 新規適用"
+description: >
+  ターゲット repo が空の状態で skills-core セットを適用する。
+  include glob に一致するファイルが addition になることを確認する。
+
+set:
+  catalog_dir: skills-core
+  include:
+    - .github/instructions/**
+
+current_target_files: []
+
+expected:
+  additions: 1
+  modifications: 0
+  deletions: 0
+  warnings: []

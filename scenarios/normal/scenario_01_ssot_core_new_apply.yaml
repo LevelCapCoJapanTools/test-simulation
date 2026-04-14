@@ -1,0 +1,21 @@
+# シナリオ 01: ssot-core react-app セットの新規適用（ターゲット空）
+#
+# ssot-core v1.2.0 の react-app セットをターゲット repo が空の状態から
+# distribution_root 全展開で適用するシナリオ。
+# 期待値: 3ファイルすべて addition
+
+name: "ssot-core react-app 新規適用"
+description: >
+  ターゲット repo が空の状態で ssot-core/react-app セット (v1.2.0) を適用する。
+  distribution_root 配下の全ファイルが addition になることを確認する。
+
+set:
+  distribution_root: ssot-core/react-app
+
+current_target_files: []
+
+expected:
+  additions: 3
+  modifications: 0
+  deletions: 0
+  warnings: []

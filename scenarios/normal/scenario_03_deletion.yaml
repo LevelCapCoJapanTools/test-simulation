@@ -1,0 +1,24 @@
+# シナリオ 03: ファイル削除の確認
+#
+# skills-core セットから .github/instructions/coding.instructions.md が除外され、
+# ターゲット repo にはそのファイルが残っている状態を再現する。
+# 期待値: 1ファイル deletion
+
+name: "不要ファイルの削除確認"
+description: >
+  desired state にないファイルがターゲット repo に残っている場合、
+  差分計算で deletion として検出されることを確認する。
+
+set:
+  catalog_dir: skills-core
+  include: []
+
+# ターゲット repo に古いファイルが残っている状態を模擬
+current_target_files:
+  - .github/instructions/coding.instructions.md
+
+expected:
+  additions: 0
+  modifications: 0
+  deletions: 1
+  warnings: []
