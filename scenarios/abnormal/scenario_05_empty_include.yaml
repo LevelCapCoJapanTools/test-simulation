@@ -1,0 +1,21 @@
+# シナリオ 05: 空 include セットの確認（異常系）
+#
+# include リストが空の場合、何もしない（空セット）ことを確認する。
+# 仕様: § 15.5 — 空 include は許容、何もしない
+
+name: "空includeセット"
+description: >
+  include が空のセットを適用した場合、
+  addition/modification/deletion が 0 であることを確認する異常系シナリオ。
+
+set:
+  catalog_dir: skills-core
+  include: []
+
+current_target_files: []
+
+expected:
+  additions: 0
+  modifications: 0
+  deletions: 0
+  warnings: []

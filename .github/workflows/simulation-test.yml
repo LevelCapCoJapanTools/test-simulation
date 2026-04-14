@@ -1,0 +1,125 @@
+name: シミュレーションテスト
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - "simulation/**"
+      - "fixtures/**"
+      - "scenarios/**"
+      - "tests/**"
+      - "requirements.txt"
+      - "pyproject.toml"
+  push:
+    branches:
+      - main
+    paths:
+      - "simulation/**"
+      - "fixtures/**"
+      - "scenarios/**"
+      - "tests/**"
+      - "requirements.txt"
+      - "pyproject.toml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: simulation-test-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-format:
+    name: フォーマット・Lint チェック
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: リポジトリのチェックアウト
+        uses: actions/checkout@v4
+
+      - name: Python セットアップ
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: 依存パッケージのインストール
+        run: pip install -r requirements.txt
+
+      - name: フォーマットチェック (black)
+        run: black --check simulation/ tests/
+
+      - name: 静的解析 (ruff)
+        run: ruff check simulation/ tests/
+
+  typecheck:
+    name: 型チェック (mypy)
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: リポジトリのチェックアウト
+        uses: actions/checkout@v4
+
+      - name: Python セットアップ
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: 依存パッケージのインストール
+        run: pip install -r requirements.txt
+
+      - name: 型チェック (mypy)
+        run: mypy simulation/ tests/
+
+  test:
+    name: ユニットテスト (pytest)
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: リポジトリのチェックアウト
+        uses: actions/checkout@v4
+
+      - name: Python セットアップ
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: 依存パッケージのインストール
+        run: pip install -r requirements.txt
+
+      - name: テスト実行 (pytest)
+        run: python -m pytest -q --tb=short
+
+  security:
+    name: 依存脆弱性スキャン (pip-audit)
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: リポジトリのチェックアウト
+        uses: actions/checkout@v4
+
+      - name: Python セットアップ
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: 依存パッケージのインストール
+        run: pip install -r requirements.txt
+
+      - name: 脆弱性スキャン (pip-audit)
+        run: pip-audit -r requirements.txt

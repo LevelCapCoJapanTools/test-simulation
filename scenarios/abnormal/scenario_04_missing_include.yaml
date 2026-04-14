@@ -1,0 +1,23 @@
+# シナリオ 04: 存在しない include パスの警告確認（異常系）
+#
+# include に存在しないパスを指定した場合、エラーにならず警告が返ることを確認する。
+# 仕様: § 15.4 — 存在しない include パスはエラー停止しない、警告とする
+
+name: "存在しないincludeパスの警告"
+description: >
+  include glob に一致するファイルが存在しない場合、
+  エラー停止せず警告が返ることを確認する異常系シナリオ。
+
+set:
+  catalog_dir: skills-core
+  include:
+    - .github/nonexistent/**
+
+current_target_files: []
+
+expected:
+  additions: 0
+  modifications: 0
+  deletions: 0
+  warnings:
+    - ".github/nonexistent/**"
